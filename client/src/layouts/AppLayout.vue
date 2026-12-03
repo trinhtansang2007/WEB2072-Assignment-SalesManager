@@ -24,25 +24,29 @@ function logout() {
 
 <template>
   <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        FPT Education
-        <small>FPT Polytechnic</small>
+    <header class="top-header">
+      <div class="school-brand">
+        <span class="fpt-mark">FPT</span>
+        <span>
+          <strong>FPT Education</strong>
+          <small>FPT POLYTECHNIC</small>
+        </span>
       </div>
-      <router-link
-        v-for="link in links"
-        :key="link.to"
-        :to="link.to"
-        class="nav-link"
-        :class="{ active: activePath === link.to }"
-      >
-        {{ link.label }}
-      </router-link>
-      <div class="mt-4 px-2 small text-white-50">
-        {{ auth.user?.name }} ({{ auth.user?.role }})
+      <nav class="top-nav">
+        <router-link
+          v-for="link in links"
+          :key="link.to"
+          :to="link.to"
+          :class="{ active: activePath === link.to }"
+        >
+          {{ link.label }}
+        </router-link>
+      </nav>
+      <div class="header-user">
+        <span>{{ auth.user?.name }} · {{ auth.user?.role }}</span>
+        <button type="button" @click="logout">Đăng xuất</button>
       </div>
-      <button class="btn btn-outline-light btn-sm mt-2" @click="logout">Đăng xuất</button>
-    </aside>
+    </header>
     <main class="content">
       <slot />
     </main>

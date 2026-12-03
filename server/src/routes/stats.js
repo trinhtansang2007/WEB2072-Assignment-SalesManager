@@ -10,20 +10,28 @@ router.use(requireAuth);
 
 router.get("/overview", async (req, res) => {
   try {
-    const [orders, products, customers] = await Promise.all([
+    const rangeDays = req.query.range === "month" ? 30 : 7;
+    const since = new Date();
+    since.setHours(0, 0, 0, 0);
+    since.setDate(since.getDate() - (rangeDays - 1));
+
+    const [orders, products, customers, rangedCustomers] = await Promise.all([
       Order.find().populate("customer", "name address"),
       Product.find(),
       Customer.countDocuments(),
+      Customer.find({ createdAt: { $gte: since } }),
     ]);
 
-    const completedOrders = orders.filter((o) => o.status === "completed" || o.status === "confirmed" || o.status === "shipping");
+    const rangedOrders = orders.filter((order) => new Date(order.createdAt) >= since);
+    const completedOrders = rangedOrders.filter((o) => o.status !== "cancelled");
     const revenue = completedOrders.reduce((sum, order) => sum + order.total, 0);
 
     const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const dailyRevenue = dayNames.map((day) => ({ day, value: 0 }));
     const dailyOrders = dayNames.map((day) => ({ day, value: 0 }));
+    const dailyCustomers = dayNames.map((day) => ({ day, value: 0 }));
 
-    for (const order of orders) {
+    for (const order of rangedOrders) {
       const day = dayNames[new Date(order.createdAt).getDay()];
       const revenueItem = dailyRevenue.find((d) => d.day === day);
       const orderItem = dailyOrders.find((d) => d.day === day);
@@ -33,8 +41,14 @@ router.get("/overview", async (req, res) => {
       }
     }
 
+    for (const customer of rangedCustomers) {
+      const day = dayNames[new Date(customer.createdAt).getDay()];
+      const item = dailyCustomers.find((d) => d.day === day);
+      if (item) item.value += 1;
+    }
+
     const productSales = new Map();
-    for (const order of orders) {
+    for (const order of rangedOrders) {
       if (order.status === "cancelled") continue;
       for (const item of order.items) {
         const key = item.name;
@@ -58,7 +72,7 @@ router.get("/overview", async (req, res) => {
 
     const recentOrders = [...orders]
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-      .slice(0, 6)
+      .slice(0, 3)
       .map((order) => ({
         id: order._id,
         code: order.code,
@@ -73,13 +87,15 @@ router.get("/overview", async (req, res) => {
     res.json({
       summary: {
         revenue,
-        orderCount: orders.length,
+        orderCount: rangedOrders.length,
         customerCount: customers,
+        newCustomers: rangedCustomers.length,
         productCount: products.length,
         availableProducts: products.filter((p) => p.status === "available").length,
       },
       dailyRevenue,
       dailyOrders,
+      dailyCustomers,
       trendingProducts,
       recentOrders,
     });

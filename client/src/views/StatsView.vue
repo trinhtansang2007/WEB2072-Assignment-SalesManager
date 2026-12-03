@@ -1,133 +1,165 @@
 <script setup>
-import { nextTick, onMounted, onBeforeUnmount, ref } from "vue";
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import Chart from "chart.js/auto";
 import AppLayout from "../layouts/AppLayout.vue";
 import http from "../api/http";
 
 const overview = ref(null);
+const range = ref("week");
 const revenueCanvas = ref(null);
 const ordersCanvas = ref(null);
+const customersCanvas = ref(null);
 let revenueChart;
 let ordersChart;
+let customersChart;
 
 async function loadStats() {
-  const { data } = await http.get("/stats/overview");
+  const { data } = await http.get("/stats/overview", {
+    params: { range: range.value === "month" ? "month" : "week" },
+  });
   overview.value = data;
   await nextTick();
   renderCharts();
 }
 
-function renderCharts() {
-  if (!overview.value || !revenueCanvas.value || !ordersCanvas.value) return;
+function money(value) {
+  return `$${Number(value || 0).toFixed(2)}`;
+}
 
+function renderCharts() {
+  if (!overview.value) return;
   revenueChart?.destroy();
   ordersChart?.destroy();
+  customersChart?.destroy();
+
+  const labels = overview.value.dailyRevenue.map((item) => item.day);
+  const common = {
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { display: false } },
+      y: { beginAtZero: true, grid: { color: "#f3f4f6" } },
+    },
+  };
 
   revenueChart = new Chart(revenueCanvas.value, {
     type: "line",
     data: {
-      labels: overview.value.dailyRevenue.map((d) => d.day),
+      labels,
       datasets: [
         {
-          label: "Revenue",
-          data: overview.value.dailyRevenue.map((d) => d.value),
-          borderColor: "#3b82f6",
-          backgroundColor: "rgba(59,130,246,0.2)",
+          data: overview.value.dailyRevenue.map((item) => item.value),
+          borderColor: "#60a5fa",
+          backgroundColor: "rgba(96,165,250,0.18)",
           fill: true,
-          tension: 0.35,
+          tension: 0.45,
+          pointRadius: 0,
         },
       ],
     },
-    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } },
+    options: common,
   });
 
   ordersChart = new Chart(ordersCanvas.value, {
     type: "bar",
     data: {
-      labels: overview.value.dailyOrders.map((d) => d.day),
+      labels,
       datasets: [
         {
-          label: "Orders",
-          data: overview.value.dailyOrders.map((d) => d.value),
-          backgroundColor: "#60a5fa",
+          data: overview.value.dailyOrders.map((item) => item.value),
+          backgroundColor: "#93c5fd",
           borderRadius: 8,
+          barPercentage: 0.55,
         },
       ],
     },
-    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } },
+    options: common,
+  });
+
+  customersChart = new Chart(customersCanvas.value, {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [
+        {
+          data: overview.value.dailyCustomers.map((item) => item.value),
+          backgroundColor: "#60a5fa",
+          borderRadius: 6,
+          barPercentage: 0.55,
+        },
+      ],
+    },
+    options: common,
   });
 }
 
+watch(range, loadStats);
 onMounted(loadStats);
 onBeforeUnmount(() => {
   revenueChart?.destroy();
   ordersChart?.destroy();
+  customersChart?.destroy();
 });
 </script>
 
 <template>
   <AppLayout>
-    <div class="topbar">
-      <h1 class="page-title">Overview</h1>
-    </div>
-
-    <div v-if="overview" class="kpi-grid">
-      <div class="card-panel">
-        <div class="d-flex justify-content-between">
-          <div>
-            <div class="muted">Daily Revenue</div>
-            <div class="h4 mb-0">${{ Number(overview.summary.revenue).toFixed(2) }}</div>
-          </div>
-        </div>
-        <canvas ref="revenueCanvas" height="120" class="mt-3"></canvas>
+    <section class="page-card">
+      <div class="page-card-head">
+        <h1 class="page-title">Overview</h1>
+        <select v-model="range" class="range-select">
+          <option value="week">Last Week</option>
+          <option value="month">Last Month</option>
+        </select>
       </div>
 
-      <div class="card-panel">
-        <div class="muted">Daily Orders</div>
-        <div class="h4 mb-0">{{ overview.summary.orderCount }}</div>
-        <canvas ref="ordersCanvas" height="120" class="mt-3"></canvas>
+      <div v-if="overview" class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">◷ Daily Revenue</div>
+          <div class="kpi-value">{{ money(overview.summary.revenue) }} <span class="up">▲</span></div>
+          <canvas ref="revenueCanvas" height="120"></canvas>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">▣ Daily Orders</div>
+          <div class="kpi-value">{{ overview.summary.orderCount }} <span class="up">▲</span></div>
+          <canvas ref="ordersCanvas" height="120"></canvas>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label">☺ New Customers</div>
+          <div class="kpi-value">{{ overview.summary.newCustomers }} <span class="up">▲</span></div>
+          <canvas ref="customersCanvas" height="120"></canvas>
+        </article>
       </div>
-
-      <div class="card-panel">
-        <div class="muted">Customers / Products</div>
-        <div class="h4 mb-1">{{ overview.summary.customerCount }} khách</div>
-        <div class="muted">
-          {{ overview.summary.availableProducts }}/{{ overview.summary.productCount }} sản phẩm còn bán
-        </div>
-      </div>
-    </div>
+    </section>
 
     <div v-if="overview" class="stats-bottom">
-      <div class="card-panel">
-        <h2 class="h6 mb-3">Recent Orders</h2>
-        <div v-for="order in overview.recentOrders" :key="order.id" class="d-flex justify-content-between border-bottom py-2">
+      <section class="card-panel">
+        <h2 class="section-title">▣ Recent Orders</h2>
+        <div v-for="order in overview.recentOrders" :key="order.id" class="order-row">
           <div>
-            <div class="fw-semibold">{{ order.code }} · {{ order.customerName }}</div>
+            <strong>{{ order.code }}</strong>
+            <div>{{ order.customerName }}</div>
             <div class="small muted">{{ order.address }}</div>
-            <div class="small">{{ order.itemsLabel }}</div>
           </div>
-          <div class="text-end">
-            <div class="fw-semibold">${{ Number(order.total).toFixed(2) }}</div>
-            <div class="small muted">{{ order.status }}</div>
+          <div>{{ order.itemsLabel }}</div>
+          <div>
+            <strong>{{ money(order.total) }}</strong>
+            <button class="icon-toggle" type="button">⋮</button>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="card-panel">
-        <h2 class="h6 mb-3">Trending Products</h2>
-        <div
-          v-for="item in overview.trendingProducts"
-          :key="item.rank"
-          class="d-flex align-items-center gap-3 border-bottom py-2"
-        >
+      <section class="card-panel">
+        <h2 class="section-title">↗ Trending Products</h2>
+        <div v-for="item in overview.trendingProducts" :key="item.rank" class="trend-row">
           <img class="product-thumb" :src="item.imageUrl" :alt="item.name" />
+          <span class="rank-badge">{{ item.rank }}</span>
           <div class="flex-grow-1">
-            <div class="fw-semibold">{{ item.rank }}. {{ item.name }}</div>
+            <strong>{{ item.name }}</strong>
+            <div>{{ money(item.price) }}</div>
             <div class="small muted">Ordered {{ item.ordered }} times</div>
           </div>
-          <div class="fw-semibold">${{ Number(item.price).toFixed(2) }}</div>
         </div>
-      </div>
+      </section>
     </div>
   </AppLayout>
 </template>

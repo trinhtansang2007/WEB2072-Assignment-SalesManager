@@ -8,7 +8,7 @@ router.use(requireAuth);
 
 router.get("/", async (req, res) => {
   try {
-    const { q, category, status, page = 1, limit = 10 } = req.query;
+    const { q, name, description, sku, category, status, sort, page = 1, limit = 10 } = req.query;
     const filter = {};
 
     if (q) {
@@ -17,15 +17,19 @@ router.get("/", async (req, res) => {
         { description: { $regex: q, $options: "i" } },
       ];
     }
+    if (name) filter.name = { $regex: String(name), $options: "i" };
+    if (description) filter.description = { $regex: String(description), $options: "i" };
+    if (sku) filter.sku = Number(sku);
     if (category) filter.category = category;
     if (status) filter.status = status;
 
     const pageNum = Math.max(1, Number(page) || 1);
     const limitNum = Math.max(1, Math.min(50, Number(limit) || 10));
     const skip = (pageNum - 1) * limitNum;
+    const sortBy = sort === "price_asc" ? { price: 1 } : sort === "price_desc" ? { price: -1 } : { sku: 1 };
 
     const [items, total] = await Promise.all([
-      Product.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limitNum),
+      Product.find(filter).sort(sortBy).skip(skip).limit(limitNum),
       Product.countDocuments(filter),
     ]);
 
@@ -58,7 +62,9 @@ router.post("/", requireRole("admin", "staff"), async (req, res) => {
       return res.status(400).json({ message: "Thiếu tên, giá hoặc danh mục." });
     }
 
+    const last = await Product.findOne().sort({ sku: -1 }).select("sku");
     const product = await Product.create({
+      sku: (last?.sku || 0) + 1,
       name,
       description: description || "",
       price: Number(price),
