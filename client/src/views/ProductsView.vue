@@ -30,7 +30,7 @@ const form = reactive({
   description: "",
   price: "",
   category: "Pastas",
-  imageUrl: "https://picsum.photos/id/292/200/200",
+  imageUrl: "/products/mi-y-sot-kem.png",
   status: "available",
 });
 
@@ -101,7 +101,7 @@ function resetForm() {
     description: "",
     price: "",
     category: "Pastas",
-    imageUrl: "https://picsum.photos/id/292/200/200",
+    imageUrl: "/products/mi-y-sot-kem.png",
     status: "available",
   });
 }

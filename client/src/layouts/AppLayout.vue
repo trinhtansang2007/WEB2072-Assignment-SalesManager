@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "../stores/auth";
+import BrandLogo from "../components/BrandLogo.vue";
 
 const route = useRoute();
 const router = useRouter();
@@ -25,6 +26,7 @@ function logout() {
 <template>
   <div class="app-shell">
     <header class="top-header">
+      <BrandLogo to="/stats" />
       <nav class="top-nav">
         <router-link
           v-for="link in links"

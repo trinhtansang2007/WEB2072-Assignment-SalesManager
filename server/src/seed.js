@@ -29,16 +29,16 @@ const staff = await User.create({
 });
 
 const featured = [
-  ["Mì Ý sốt kem", "Classic Italian pasta with a creamy sauce made from eggs, Parmesan, and bacon.", 14, "Pastas", "unavailable", 292],
-  ["Mì ống nhồi", "Large pasta tubes filled with meat or cheese, covered in sauce and baked.", 15.5, "Pastas", "available", 488],
-  ["Coca", "Classic Coca-Cola served chilled.", 2, "Cold Drinks", "unavailable", 30],
-  ["Bánh táo", "Classic apple pie with a flaky crust, filled with cinnamon-spiced apples.", 6, "Deserts", "available", 201],
-  ["Kem", "Your choice of vanilla, chocolate, or strawberry ice cream, served in a cup.", 4, "Deserts", "unavailable", 312],
-  ["Đậu nành luộc", "Steamed young soybeans sprinkled with sea salt. A simple, healthy starter.", 5, "Starters", "unavailable", 102],
-  ["Cà phê", "Freshly brewed coffee, rich and aromatic.", 3, "Hot Drinks", "unavailable", 1060],
-  ["Salad gà", "A hearty option with mixed greens, chicken, bacon, eggs, avocado, and cheese.", 12, "Salads", "available", 1080],
-  ["Nước ngọt chanh", "Crisp and refreshing lemon-lime Sprite.", 2, "Cold Drinks", "available", 326],
-  ["Salad cá ngừ", "Tuna, green beans, potatoes, eggs, olives, and tomatoes over lettuce.", 13, "Salads", "available", 1082],
+  ["Mì Ý sốt kem", "Classic Italian pasta with a creamy sauce made from eggs, Parmesan, and bacon.", 14, "Pastas", "unavailable", "/products/mi-y-sot-kem.png"],
+  ["Mì ống nhồi", "Large pasta tubes filled with meat or cheese, covered in sauce and baked.", 15.5, "Pastas", "available", "/products/mi-ong-nhoi.png"],
+  ["Coca", "Classic Coca-Cola served chilled.", 2, "Cold Drinks", "unavailable", "/products/coca.png"],
+  ["Bánh táo", "Classic apple pie with a flaky crust, filled with cinnamon-spiced apples.", 6, "Deserts", "available", "/products/banh-tao.png"],
+  ["Kem", "Your choice of vanilla, chocolate, or strawberry ice cream, served in a cup.", 4, "Deserts", "unavailable", "/products/kem.png"],
+  ["Đậu nành luộc", "Steamed young soybeans sprinkled with sea salt. A simple, healthy starter.", 5, "Starters", "unavailable", "/products/dau-nanh-luoc.png"],
+  ["Cà phê", "Freshly brewed coffee, rich and aromatic.", 3, "Hot Drinks", "unavailable", "/products/ca-phe.jpg"],
+  ["Salad gà", "A hearty option with mixed greens, chicken, bacon, eggs, avocado, and cheese.", 12, "Salads", "available", "/products/salad-ga.png"],
+  ["Nước ngọt chanh", "Crisp and refreshing lemon-lime Sprite.", 2, "Cold Drinks", "available", "/products/nuoc-ngot-chanh.png"],
+  ["Salad cá ngừ", "Tuna, green beans, potatoes, eggs, olives, and tomatoes over lettuce.", 13, "Salads", "available", "/products/salad-ca-ngu.png"],
 ];
 
 const extras = [
@@ -63,7 +63,7 @@ const catalog = [
     price: item[2],
     category: item[3],
     status: item[4],
-    imageUrl: `https://picsum.photos/id/${item[5]}/200/200`,
+    imageUrl: item[5],
     stock: item[4] === "available" ? 40 : 0,
   })),
   ...extras.map((item, index) => ({

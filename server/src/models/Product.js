@@ -7,7 +7,7 @@ const productSchema = new mongoose.Schema(
     description: { type: String, default: "" },
     price: { type: Number, required: true, min: 0 },
     category: { type: String, required: true, trim: true },
-    imageUrl: { type: String, default: "https://picsum.photos/id/10/200/200" },
+    imageUrl: { type: String, default: "/products/mi-y-sot-kem.png" },
     status: { type: String, enum: ["available", "unavailable"], default: "available" },
     stock: { type: Number, default: 0, min: 0 },
   },

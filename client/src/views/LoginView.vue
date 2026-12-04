@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "../stores/auth";
+import BrandLogo from "../components/BrandLogo.vue";
 
 const auth = useAuthStore();
 const router = useRouter();
@@ -27,6 +28,7 @@ async function onSubmit() {
 
 <template>
   <div class="login-wrap">
+    <BrandLogo class="login-brand" />
     <div class="card-panel login-card">
       <h1 class="h4 mb-1">Sales Manager</h1>
       <p class="muted mb-4">Đăng nhập quản lý bán hàng FPT Polytechnic</p>

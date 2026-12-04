@@ -67,7 +67,7 @@ router.get("/overview", async (req, res) => {
         name: item.name,
         price: item.price,
         ordered: item.quantity,
-        imageUrl: products.find((p) => p.name === item.name)?.imageUrl || "https://picsum.photos/id/30/100/100",
+        imageUrl: products.find((p) => p.name === item.name)?.imageUrl || "/products/mi-y-sot-kem.png",
       }));
 
     const recentOrders = [...orders]
