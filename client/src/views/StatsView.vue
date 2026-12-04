@@ -3,6 +3,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import Chart from "chart.js/auto";
 import AppLayout from "../layouts/AppLayout.vue";
 import http from "../api/http";
+import { formatVnd } from "../utils/money";
 
 const overview = ref(null);
 const range = ref("week");
@@ -23,7 +24,7 @@ async function loadStats() {
 }
 
 function money(value) {
-  return `$${Number(value || 0).toFixed(2)}`;
+  return formatVnd(value);
 }
 
 function renderCharts() {
@@ -56,7 +57,18 @@ function renderCharts() {
         },
       ],
     },
-    options: common,
+    options: {
+      ...common,
+      scales: {
+        ...common.scales,
+        y: {
+          ...common.scales.y,
+          ticks: {
+            callback: (value) => formatVnd(value),
+          },
+        },
+      },
+    },
   });
 
   ordersChart = new Chart(ordersCanvas.value, {
@@ -149,14 +161,14 @@ onBeforeUnmount(() => {
       </section>
 
       <section class="card-panel">
-        <h2 class="section-title">↗ Trending Products</h2>
+        <h2 class="section-title">↗ Sản phẩm bán chạy</h2>
         <div v-for="item in overview.trendingProducts" :key="item.rank" class="trend-row">
           <img class="product-thumb" :src="item.imageUrl" :alt="item.name" />
           <span class="rank-badge">{{ item.rank }}</span>
           <div class="flex-grow-1">
             <strong>{{ item.name }}</strong>
             <div>{{ money(item.price) }}</div>
-            <div class="small muted">Ordered {{ item.ordered }} times</div>
+            <div class="small muted">Đã bán {{ item.ordered }} lần</div>
           </div>
         </div>
       </section>

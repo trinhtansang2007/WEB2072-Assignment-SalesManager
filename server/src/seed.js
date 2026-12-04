@@ -29,29 +29,29 @@ const staff = await User.create({
 });
 
 const featured = [
-  ["Mì Ý sốt kem", "Classic Italian pasta with a creamy sauce made from eggs, Parmesan, and bacon.", 14, "Pastas", "unavailable", "/products/mi-y-sot-kem.png"],
-  ["Mì ống nhồi", "Large pasta tubes filled with meat or cheese, covered in sauce and baked.", 15.5, "Pastas", "available", "/products/mi-ong-nhoi.png"],
-  ["Coca", "Classic Coca-Cola served chilled.", 2, "Cold Drinks", "unavailable", "/products/coca.png"],
-  ["Bánh táo", "Classic apple pie with a flaky crust, filled with cinnamon-spiced apples.", 6, "Deserts", "available", "/products/banh-tao.png"],
-  ["Kem", "Your choice of vanilla, chocolate, or strawberry ice cream, served in a cup.", 4, "Deserts", "unavailable", "/products/kem.png"],
-  ["Đậu nành luộc", "Steamed young soybeans sprinkled with sea salt. A simple, healthy starter.", 5, "Starters", "unavailable", "/products/dau-nanh-luoc.png"],
-  ["Cà phê", "Freshly brewed coffee, rich and aromatic.", 3, "Hot Drinks", "unavailable", "/products/ca-phe.jpg"],
-  ["Salad gà", "A hearty option with mixed greens, chicken, bacon, eggs, avocado, and cheese.", 12, "Salads", "available", "/products/salad-ga.png"],
-  ["Nước ngọt chanh", "Crisp and refreshing lemon-lime Sprite.", 2, "Cold Drinks", "available", "/products/nuoc-ngot-chanh.png"],
-  ["Salad cá ngừ", "Tuna, green beans, potatoes, eggs, olives, and tomatoes over lettuce.", 13, "Salads", "available", "/products/salad-ca-ngu.png"],
+  ["Mì Ý sốt kem", "Mì Ý sốt kem béo với trứng, phô mai Parmesan và thịt xông khói.", 35000, "Mì", "unavailable", "/products/mi-y-sot-kem.png"],
+  ["Mì ống nhồi", "Ống mì lớn nhồi thịt hoặc phô mai, phủ sốt rồi nướng chín.", 39000, "Mì", "available", "/products/mi-ong-nhoi.png"],
+  ["Coca", "Coca-Cola cổ điển, uống lạnh.", 12000, "Đồ uống lạnh", "unavailable", "/products/coca.png"],
+  ["Bánh táo", "Bánh táo vỏ giòn, nhân táo tẩm quế.", 22000, "Tráng miệng", "available", "/products/banh-tao.png"],
+  ["Kem", "Kem vani, sô cô la hoặc dâu, đựng trong ly.", 18000, "Tráng miệng", "unavailable", "/products/kem.png"],
+  ["Đậu nành luộc", "Đậu nành non hấp, rắc muối. Món khai vị thanh nhẹ.", 15000, "Khai vị", "unavailable", "/products/dau-nanh-luoc.png"],
+  ["Cà phê", "Cà phê pha mới, đậm và thơm.", 20000, "Đồ uống nóng", "unavailable", "/products/ca-phe.jpg"],
+  ["Salad gà", "Rau trộn với gà, thịt xông khói, trứng, bơ và phô mai.", 32000, "Salad", "available", "/products/salad-ga.png"],
+  ["Nước ngọt chanh", "Nước ngọt vị chanh, mát lạnh.", 12000, "Đồ uống lạnh", "available", "/products/nuoc-ngot-chanh.png"],
+  ["Salad cá ngừ", "Cá ngừ, đậu que, khoai tây, trứng, ô liu và cà chua trên rau xà lách.", 34000, "Salad", "available", "/products/salad-ca-ngu.png"],
 ];
 
 const extras = [
-  ["Trà", "Hot black tea.", 2.5, "Hot Drinks", "available"],
-  ["Burger rau", "Grilled vegetable patty with fresh salad.", 11, "Starters", "available"],
-  ["Burger phô mai", "Beef burger with cheddar cheese.", 12, "Starters", "available"],
-  ["Bánh tiramisu", "Italian dessert with coffee and mascarpone.", 8, "Deserts", "available"],
-  ["Bánh mì nướng cà chua", "Toasted bread with tomato and basil.", 7, "Starters", "available"],
-  ["Salad Caesar", "Romaine, chicken, and parmesan.", 10, "Salads", "unavailable"],
-  ["Nước chanh", "Fresh lemon drink.", 3, "Cold Drinks", "available"],
-  ["Bánh mì bơ tỏi", "Toasted bread with garlic butter.", 4, "Starters", "available"],
-  ["Súp rau củ", "Vegetable soup with pasta.", 6, "Starters", "available"],
-  ["Bánh kếp", "Fluffy pancake with honey.", 5, "Deserts", "available"],
+  ["Trà", "Trà đen nóng.", 15000, "Đồ uống nóng", "available"],
+  ["Burger rau", "Bánh burger rau củ nướng, kèm salad tươi.", 29000, "Khai vị", "available"],
+  ["Burger phô mai", "Burger bò với phô mai cheddar.", 32000, "Khai vị", "available"],
+  ["Bánh tiramisu", "Bánh tiramisu vị cà phê và kem mascarpone.", 24000, "Tráng miệng", "available"],
+  ["Bánh mì nướng cà chua", "Bánh mì nướng với cà chua và húng quế.", 20000, "Khai vị", "available"],
+  ["Salad Caesar", "Xà lách romaine, gà và phô mai Parmesan.", 28000, "Salad", "unavailable"],
+  ["Nước chanh", "Nước chanh tươi.", 15000, "Đồ uống lạnh", "available"],
+  ["Bánh mì bơ tỏi", "Bánh mì nướng bơ tỏi.", 16000, "Khai vị", "available"],
+  ["Súp rau củ", "Súp rau củ nấu với mì.", 22000, "Khai vị", "available"],
+  ["Bánh kếp", "Bánh kếp xốp ăn kèm mật ong.", 18000, "Tráng miệng", "available"],
 ];
 
 const imageIds = [292, 488, 30, 201, 312, 102, 1060, 1080, 326, 1082, 225, 431, 163, 429, 493];
@@ -124,6 +124,90 @@ const customers = await Customer.create([
     address: "45 Le Loi, Q3",
     createdAt: daysAgo(5),
   },
+  {
+    name: "Le Minh Khoa",
+    email: "khoa.le@gmail.com",
+    phone: "0912001001",
+    address: "18 Hai Ba Trung, Q1",
+    createdAt: daysAgo(0),
+  },
+  {
+    name: "Pham Thu Ha",
+    email: "thuha.pham@gmail.com",
+    phone: "0912001002",
+    address: "90 Cach Mang Thang 8, Q3",
+    createdAt: daysAgo(1),
+  },
+  {
+    name: "Hoang Gia Bao",
+    email: "giabao.hoang@gmail.com",
+    phone: "0912001003",
+    address: "25 Nguyen Van Cu, Q5",
+    createdAt: daysAgo(1),
+  },
+  {
+    name: "Vo Ngoc Lan",
+    email: "ngoclan.vo@gmail.com",
+    phone: "0912001004",
+    address: "7 Dien Bien Phu, Binh Thanh",
+    createdAt: daysAgo(2),
+  },
+  {
+    name: "Dang Quoc Huy",
+    email: "quochuy.dang@gmail.com",
+    phone: "0912001005",
+    address: "64 Vo Van Tan, Q3",
+    createdAt: daysAgo(2),
+  },
+  {
+    name: "Bui Thanh Tam",
+    email: "thanhtam.bui@gmail.com",
+    phone: "0912001006",
+    address: "11 Phan Xich Long, Phu Nhuan",
+    createdAt: daysAgo(3),
+  },
+  {
+    name: "Ngo Hai Yen",
+    email: "haiyen.ngo@gmail.com",
+    phone: "0912001007",
+    address: "33 Le Van Sy, Tan Binh",
+    createdAt: daysAgo(3),
+  },
+  {
+    name: "Duong Anh Tu",
+    email: "anhtu.duong@gmail.com",
+    phone: "0912001008",
+    address: "5 Nguyen Thi Minh Khai, Q1",
+    createdAt: daysAgo(4),
+  },
+  {
+    name: "Ly Phuong Mai",
+    email: "phuongmai.ly@gmail.com",
+    phone: "0912001009",
+    address: "72 Hoang Sa, Q1",
+    createdAt: daysAgo(4),
+  },
+  {
+    name: "Trinh Van Khoi",
+    email: "vankhoi.trinh@gmail.com",
+    phone: "0912001010",
+    address: "19 Tran Hung Dao, Q5",
+    createdAt: daysAgo(5),
+  },
+  {
+    name: "Mai Quynh Chi",
+    email: "quynhchi.mai@gmail.com",
+    phone: "0912001011",
+    address: "48 Nguyen Dinh Chieu, Q3",
+    createdAt: daysAgo(6),
+  },
+  {
+    name: "Phan Duc Long",
+    email: "duclong.phan@gmail.com",
+    phone: "0912001012",
+    address: "102 Ly Tu Trong, Q1",
+    createdAt: daysAgo(6),
+  },
 ]);
 
 function line(product, quantity) {
@@ -139,8 +223,8 @@ const namedOrders = [
   {
     code: "#355338",
     customer: customers[0]._id,
-    items: [line(byName["Đậu nành luộc"], 1)],
-    total: 25,
+    items: [line(byName["Đậu nành luộc"], 2)],
+    total: byName["Đậu nành luộc"].price * 2,
     status: "completed",
     createdBy: staff._id,
     createdAt: daysAgo(0),
@@ -148,8 +232,8 @@ const namedOrders = [
   {
     code: "#104389",
     customer: customers[1]._id,
-    items: [line(byName["Bánh táo"], 1), line(byName["Trà"], 1), line(byName["Burger rau"], 1)],
-    total: 18,
+    items: [line(byName["Bánh táo"], 2), line(byName["Trà"], 2), line(byName["Burger rau"], 1)],
+    total: byName["Bánh táo"].price * 2 + byName["Trà"].price * 2 + byName["Burger rau"].price,
     status: "completed",
     createdBy: staff._id,
     createdAt: daysAgo(1),
@@ -157,8 +241,8 @@ const namedOrders = [
   {
     code: "#788824",
     customer: customers[2]._id,
-    items: [line(byName["Cà phê"], 1)],
-    total: 14,
+    items: [line(byName["Cà phê"], 2)],
+    total: byName["Cà phê"].price * 2,
     status: "completed",
     createdBy: admin._id,
     createdAt: daysAgo(2),
@@ -166,12 +250,12 @@ const namedOrders = [
 ];
 
 const filler = [];
-const weights = [8, 7, 6, 10, 12, 8, 6];
+const weights = [16, 14, 13, 18, 20, 16, 14];
 let code = 120000;
 for (let day = 0; day < 7; day += 1) {
   for (let n = 0; n < weights[day]; n += 1) {
-    const product = products[(day + n) % products.length];
-    const quantity = product.name === "Cà phê" ? 2 : 1;
+    const product = products[(day * 3 + n) % products.length];
+    const quantity = product.name === "Cà phê" || n % 3 === 0 ? 2 : 1;
     filler.push({
       code: `#${code++}`,
       customer: customers[n % customers.length]._id,

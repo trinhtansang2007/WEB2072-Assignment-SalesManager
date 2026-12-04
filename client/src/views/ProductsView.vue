@@ -3,6 +3,7 @@ import { computed, onMounted, reactive, ref } from "vue";
 import AppLayout from "../layouts/AppLayout.vue";
 import http from "../api/http";
 import { useAuthStore } from "../stores/auth";
+import { formatVnd } from "../utils/money";
 
 const auth = useAuthStore();
 const items = ref([]);
@@ -29,12 +30,12 @@ const form = reactive({
   name: "",
   description: "",
   price: "",
-  category: "Pastas",
+  category: "Mì",
   imageUrl: "/products/mi-y-sot-kem.png",
   status: "available",
 });
 
-const categories = ["Pastas", "Cold Drinks", "Deserts", "Starters", "Hot Drinks", "Salads"];
+const categories = ["Mì", "Đồ uống lạnh", "Tráng miệng", "Khai vị", "Đồ uống nóng", "Salad"];
 const totalPages = computed(() => Math.ceil(total.value / limit.value) || 1);
 const pages = computed(() => pageWindow(page.value, totalPages.value));
 
@@ -52,9 +53,9 @@ function pageWindow(current, totalCount) {
 
 function categoryClass(category) {
   const key = category.toLowerCase();
-  if (key.includes("cold")) return "cold";
-  if (key.includes("hot")) return "hot";
-  if (key.includes("desert")) return "deserts";
+  if (key.includes("lạnh") || key.includes("cold")) return "cold";
+  if (key.includes("nóng") || key.includes("hot")) return "hot";
+  if (key.includes("tráng") || key.includes("desert")) return "deserts";
   if (key.includes("salad")) return "salads";
   return "starters";
 }
@@ -100,7 +101,7 @@ function resetForm() {
     name: "",
     description: "",
     price: "",
-    category: "Pastas",
+    category: "Mì",
     imageUrl: "/products/mi-y-sot-kem.png",
     status: "available",
   });
@@ -129,7 +130,7 @@ function openEdit(product) {
 
 async function saveProduct() {
   if (!form.name.trim() || !form.description.trim() || form.price === "" || Number(form.price) < 0 || !form.category) {
-    alert("Vui lòng nhập Name, Description, Price và Category.");
+    alert("Vui lòng nhập tên, mô tả, giá và danh mục.");
     return;
   }
   const payload = { ...form, price: Number(form.price), stock: form.status === "available" ? 20 : 0 };
@@ -174,17 +175,17 @@ onMounted(loadProducts);
   <AppLayout>
     <section class="page-card">
       <div class="page-card-head">
-        <h1 class="page-title">Products</h1>
+        <h1 class="page-title">Sản phẩm</h1>
         <div class="head-actions">
           <div class="view-switch">
-            <button class="icon-toggle" :class="{ active: viewMode === 'list' }" type="button" title="List" @click="viewMode = 'list'">
+            <button class="icon-toggle" :class="{ active: viewMode === 'list' }" type="button" title="Danh sách" @click="viewMode = 'list'">
               ☰
             </button>
-            <button class="icon-toggle" :class="{ active: viewMode === 'grid' }" type="button" title="Grid" @click="viewMode = 'grid'">
+            <button class="icon-toggle" :class="{ active: viewMode === 'grid' }" type="button" title="Lưới" @click="viewMode = 'grid'">
               ▦
             </button>
           </div>
-          <button class="btn-add" type="button" @click="openCreate">＋ Add new product</button>
+          <button class="btn-add" type="button" @click="openCreate">＋ Thêm sản phẩm</button>
         </div>
       </div>
 
@@ -196,7 +197,7 @@ onMounted(loadProducts);
           <img :src="item.imageUrl" :alt="item.name" />
           <div>
             <strong>{{ item.name }}</strong>
-            <div class="muted">${{ Number(item.price).toFixed(2) }}</div>
+            <div class="muted">{{ formatVnd(item.price) }}</div>
             <button class="eye-btn mt-2" type="button" @click="viewing = item">◎</button>
           </div>
         </article>
@@ -207,47 +208,47 @@ onMounted(loadProducts);
           <thead>
             <tr>
               <th class="th-filter">
-                ID #
+                Mã
                 <button type="button" @click="openFilter = openFilter === 'sku' ? '' : 'sku'">⌕</button>
                 <div v-if="openFilter === 'sku'" class="mini-pop">
-                  <input v-model="filters.sku" placeholder="ID" @keyup.enter="applyFilters" />
+                  <input v-model="filters.sku" placeholder="Mã" @keyup.enter="applyFilters" />
                 </div>
               </th>
-              <th>Images</th>
+              <th>Hình ảnh</th>
               <th class="th-filter">
-                Name
+                Tên
                 <button type="button" @click="openFilter = openFilter === 'name' ? '' : 'name'">⌕</button>
                 <div v-if="openFilter === 'name'" class="mini-pop">
-                  <input v-model="filters.name" placeholder="Name" @keyup.enter="applyFilters" />
+                  <input v-model="filters.name" placeholder="Tên" @keyup.enter="applyFilters" />
                 </div>
               </th>
               <th class="th-filter">
-                Description
+                Mô tả
                 <button type="button" @click="openFilter = openFilter === 'description' ? '' : 'description'">⌕</button>
                 <div v-if="openFilter === 'description'" class="mini-pop">
-                  <input v-model="filters.description" placeholder="Description" @keyup.enter="applyFilters" />
+                  <input v-model="filters.description" placeholder="Mô tả" @keyup.enter="applyFilters" />
                 </div>
               </th>
               <th>
-                Price
+                Giá
                 <button type="button" @click="toggleSort">↕</button>
               </th>
               <th>
-                Category
+                Danh mục
                 <select v-model="filters.category" class="page-size" @change="applyFilters">
-                  <option value="">All</option>
+                  <option value="">Tất cả</option>
                   <option v-for="category in categories" :key="category" :value="category">{{ category }}</option>
                 </select>
               </th>
               <th>
-                Status
+                Trạng thái
                 <select v-model="filters.status" class="page-size" @change="applyFilters">
-                  <option value="">All</option>
-                  <option value="available">Available</option>
-                  <option value="unavailable">Unavailable</option>
+                  <option value="">Tất cả</option>
+                  <option value="available">Còn hàng</option>
+                  <option value="unavailable">Hết hàng</option>
                 </select>
               </th>
-              <th>Actions</th>
+              <th>Thao tác</th>
             </tr>
           </thead>
           <tbody>
@@ -256,11 +257,11 @@ onMounted(loadProducts);
               <td><img class="product-thumb" :src="item.imageUrl" :alt="item.name" /></td>
               <td>{{ item.name }}</td>
               <td class="desc-cell">{{ item.description }}</td>
-              <td>${{ Number(item.price).toFixed(2) }}</td>
+              <td>{{ formatVnd(item.price) }}</td>
               <td><span class="cat-dot" :class="categoryClass(item.category)"><i></i>{{ item.category }}</span></td>
               <td>
                 <span class="status-pill" :class="item.status">
-                  {{ item.status === "available" ? "✓ Available" : "⊘ Unavailable" }}
+                  {{ item.status === "available" ? "✓ Còn hàng" : "⊘ Hết hàng" }}
                 </span>
               </td>
               <td><button class="eye-btn" type="button" title="Xem" @click="viewing = item">◉</button></td>
@@ -273,7 +274,7 @@ onMounted(loadProducts);
       </div>
 
       <div class="pager">
-        <span>{{ total }} Products in total</span>
+        <span>Tổng {{ total }} sản phẩm</span>
         <div class="pager-pages">
           <button class="page-btn" type="button" :disabled="page <= 1" @click="changePage(page - 1)">‹</button>
           <button
@@ -289,9 +290,9 @@ onMounted(loadProducts);
           </button>
           <button class="page-btn" type="button" :disabled="page >= totalPages" @click="changePage(page + 1)">›</button>
           <select v-model.number="limit" class="page-size" @change="applyFilters">
-            <option :value="10">10 / page</option>
-            <option :value="20">20 / page</option>
-            <option :value="50">50 / page</option>
+            <option :value="10">10 / trang</option>
+            <option :value="20">20 / trang</option>
+            <option :value="50">50 / trang</option>
           </select>
         </div>
       </div>
@@ -307,8 +308,8 @@ onMounted(loadProducts);
           <div class="field-block">
             <img class="product-thumb" :src="viewing.imageUrl" :alt="viewing.name" />
             <p class="mt-3 mb-1">{{ viewing.description }}</p>
-            <p class="mb-1">Giá: ${{ Number(viewing.price).toFixed(2) }}</p>
-            <p class="mb-0">{{ viewing.category }} · {{ viewing.status }}</p>
+            <p class="mb-1">Giá: {{ formatVnd(viewing.price) }}</p>
+            <p class="mb-0">{{ viewing.category }} · {{ viewing.status === "available" ? "Còn hàng" : "Hết hàng" }}</p>
           </div>
           <div class="form-actions">
             <button class="btn-cancel" type="button" @click="openEdit(viewing)">Sửa</button>
@@ -323,44 +324,44 @@ onMounted(loadProducts);
       <div class="form-wrap">
         <form class="product-form" @submit.prevent="saveProduct">
           <div class="product-form-title">
-            <span>{{ editingId ? "Edit product" : "Add new product" }}</span>
+            <span>{{ editingId ? "Sửa sản phẩm" : "Thêm sản phẩm" }}</span>
             <button type="button" @click="showForm = false">×</button>
           </div>
           <div class="field-block">
-            <label><span class="req">*</span>Name</label>
+            <label><span class="req">*</span>Tên</label>
             <input v-model="form.name" required />
           </div>
           <div class="field-block">
-            <label><span class="req">*</span>Description</label>
+            <label><span class="req">*</span>Mô tả</label>
             <textarea v-model="form.description" rows="4" required></textarea>
           </div>
           <div class="field-block">
-            <label><span class="req">*</span>Price</label>
+            <label><span class="req">*</span>Giá</label>
             <div class="price-input">
-              <span>$</span>
-              <input v-model="form.price" type="number" min="0" step="0.01" required />
+              <input v-model="form.price" type="number" min="0" step="1000" required />
+              <span>₫</span>
             </div>
           </div>
           <div class="field-block">
-            <label><span class="req">*</span>Category</label>
+            <label><span class="req">*</span>Danh mục</label>
             <select v-model="form.category" required>
               <option v-for="category in categories" :key="category" :value="category">{{ category }}</option>
             </select>
           </div>
           <div class="field-block">
-            <label>Status</label>
+            <label>Trạng thái</label>
             <div class="status-switch">
               <button type="button" :class="{ active: form.status === 'available' }" @click="form.status = 'available'">
-                Available
+                Còn hàng
               </button>
               <button type="button" :class="{ active: form.status === 'unavailable' }" @click="form.status = 'unavailable'">
-                Unavailable
+                Hết hàng
               </button>
             </div>
           </div>
           <div class="form-actions">
-            <button class="btn-cancel" type="button" @click="showForm = false">Cancel</button>
-            <button class="btn-save" type="submit">Save</button>
+            <button class="btn-cancel" type="button" @click="showForm = false">Hủy</button>
+            <button class="btn-save" type="submit">Lưu</button>
           </div>
         </form>
       </div>

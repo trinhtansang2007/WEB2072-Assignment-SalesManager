@@ -3,6 +3,7 @@ import { onMounted, reactive, ref } from "vue";
 import AppLayout from "../layouts/AppLayout.vue";
 import http from "../api/http";
 import { useAuthStore } from "../stores/auth";
+import { formatVnd } from "../utils/money";
 
 const auth = useAuthStore();
 const orders = ref([]);
@@ -135,7 +136,7 @@ onMounted(async () => {
               <div class="small muted">{{ order.customer?.address }}</div>
             </td>
             <td>{{ order.items.map((i) => `${i.name} x${i.quantity}`).join(", ") }}</td>
-            <td>${{ Number(order.total).toFixed(2) }}</td>
+            <td>{{ formatVnd(order.total) }}</td>
             <td>
               <select class="form-select form-select-sm" :value="order.status" @change="updateStatus(order, $event.target.value)">
                 <option value="pending">pending</option>
@@ -168,7 +169,7 @@ onMounted(async () => {
         <div class="mb-3">
           <label class="form-label">Product</label>
           <select v-model="form.productId" class="form-select">
-            <option v-for="p in products" :key="p._id" :value="p._id">{{ p.name }} (${{ p.price }})</option>
+            <option v-for="p in products" :key="p._id" :value="p._id">{{ p.name }} ({{ formatVnd(p.price) }})</option>
           </select>
         </div>
         <div class="mb-3">
