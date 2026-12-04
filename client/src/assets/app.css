@@ -46,41 +46,6 @@ textarea {
   border-bottom: 2px solid #111827;
 }
 
-.school-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 220px;
-}
-
-.fpt-mark {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 8px;
-  background: #1d4ed8;
-  color: #fff;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-}
-
-.school-brand strong,
-.school-brand small {
-  display: block;
-}
-
-.school-brand strong {
-  color: #1d4ed8;
-  font-size: 13px;
-}
-
-.school-brand small {
-  color: var(--brand);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-
 .top-nav {
   display: flex;
   gap: 8px;

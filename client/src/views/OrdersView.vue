@@ -146,7 +146,7 @@ onMounted(async () => {
               </select>
             </td>
             <td>
-              <button class="btn btn-sm btn-outline-danger" @click="removeOrder(order)">Xóa</button>
+              <button v-if="auth.isAdmin" class="btn btn-sm btn-outline-danger" @click="removeOrder(order)">Xóa</button>
             </td>
           </tr>
           <tr v-if="!orders.length">

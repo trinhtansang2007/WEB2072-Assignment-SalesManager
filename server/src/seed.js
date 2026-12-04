@@ -29,29 +29,29 @@ const staff = await User.create({
 });
 
 const featured = [
-  ["Spaghetti Carbonara", "Classic Italian pasta with a creamy sauce made from eggs, Parmesan, and bacon.", 14, "Pastas", "unavailable", 292],
-  ["Cannelloni", "Large pasta tubes filled with meat or cheese, covered in sauce and baked.", 15.5, "Pastas", "available", 488],
-  ["Coke", "Classic Coca-Cola served chilled.", 2, "Cold Drinks", "unavailable", 30],
-  ["Apple Pie", "Classic apple pie with a flaky crust, filled with cinnamon-spiced apples.", 6, "Deserts", "available", 201],
-  ["Ice Cream", "Your choice of vanilla, chocolate, or strawberry ice cream, served in a cup.", 4, "Deserts", "unavailable", 312],
-  ["Edamame", "Steamed young soybeans sprinkled with sea salt. A simple, healthy starter.", 5, "Starters", "unavailable", 102],
-  ["Coffee", "Freshly brewed coffee, rich and aromatic.", 3, "Hot Drinks", "unavailable", 1060],
-  ["Cobb Salad", "A hearty option with mixed greens, chicken, bacon, eggs, avocado, and cheese.", 12, "Salads", "available", 1080],
-  ["Sprite", "Crisp and refreshing lemon-lime Sprite.", 2, "Cold Drinks", "available", 326],
-  ["Nicoise Salad", "Tuna, green beans, potatoes, eggs, olives, and tomatoes over lettuce.", 13, "Salads", "available", 1082],
+  ["Mì Ý sốt kem", "Classic Italian pasta with a creamy sauce made from eggs, Parmesan, and bacon.", 14, "Pastas", "unavailable", 292],
+  ["Mì ống nhồi", "Large pasta tubes filled with meat or cheese, covered in sauce and baked.", 15.5, "Pastas", "available", 488],
+  ["Coca", "Classic Coca-Cola served chilled.", 2, "Cold Drinks", "unavailable", 30],
+  ["Bánh táo", "Classic apple pie with a flaky crust, filled with cinnamon-spiced apples.", 6, "Deserts", "available", 201],
+  ["Kem", "Your choice of vanilla, chocolate, or strawberry ice cream, served in a cup.", 4, "Deserts", "unavailable", 312],
+  ["Đậu nành luộc", "Steamed young soybeans sprinkled with sea salt. A simple, healthy starter.", 5, "Starters", "unavailable", 102],
+  ["Cà phê", "Freshly brewed coffee, rich and aromatic.", 3, "Hot Drinks", "unavailable", 1060],
+  ["Salad gà", "A hearty option with mixed greens, chicken, bacon, eggs, avocado, and cheese.", 12, "Salads", "available", 1080],
+  ["Nước ngọt chanh", "Crisp and refreshing lemon-lime Sprite.", 2, "Cold Drinks", "available", 326],
+  ["Salad cá ngừ", "Tuna, green beans, potatoes, eggs, olives, and tomatoes over lettuce.", 13, "Salads", "available", 1082],
 ];
 
 const extras = [
-  ["Tea", "Hot black tea.", 2.5, "Hot Drinks", "available"],
-  ["Veggie Burger", "Grilled vegetable patty with fresh salad.", 11, "Starters", "available"],
-  ["Cheeseburger", "Beef burger with cheddar cheese.", 12, "Starters", "available"],
-  ["Tiramisu", "Italian dessert with coffee and mascarpone.", 8, "Deserts", "available"],
-  ["Bruschetta", "Toasted bread with tomato and basil.", 7, "Starters", "available"],
-  ["Caesar Salad", "Romaine, chicken, and parmesan.", 10, "Salads", "unavailable"],
-  ["Lemonade", "Fresh lemon drink.", 3, "Cold Drinks", "available"],
-  ["Garlic Bread", "Toasted bread with garlic butter.", 4, "Starters", "available"],
-  ["Minestrone", "Vegetable soup with pasta.", 6, "Starters", "available"],
-  ["Pancake", "Fluffy pancake with honey.", 5, "Deserts", "available"],
+  ["Trà", "Hot black tea.", 2.5, "Hot Drinks", "available"],
+  ["Burger rau", "Grilled vegetable patty with fresh salad.", 11, "Starters", "available"],
+  ["Burger phô mai", "Beef burger with cheddar cheese.", 12, "Starters", "available"],
+  ["Bánh tiramisu", "Italian dessert with coffee and mascarpone.", 8, "Deserts", "available"],
+  ["Bánh mì nướng cà chua", "Toasted bread with tomato and basil.", 7, "Starters", "available"],
+  ["Salad Caesar", "Romaine, chicken, and parmesan.", 10, "Salads", "unavailable"],
+  ["Nước chanh", "Fresh lemon drink.", 3, "Cold Drinks", "available"],
+  ["Bánh mì bơ tỏi", "Toasted bread with garlic butter.", 4, "Starters", "available"],
+  ["Súp rau củ", "Vegetable soup with pasta.", 6, "Starters", "available"],
+  ["Bánh kếp", "Fluffy pancake with honey.", 5, "Deserts", "available"],
 ];
 
 const imageIds = [292, 488, 30, 201, 312, 102, 1060, 1080, 326, 1082, 225, 431, 163, 429, 493];
@@ -139,7 +139,7 @@ const namedOrders = [
   {
     code: "#355338",
     customer: customers[0]._id,
-    items: [line(byName.Edamame, 1)],
+    items: [line(byName["Đậu nành luộc"], 1)],
     total: 25,
     status: "completed",
     createdBy: staff._id,
@@ -148,7 +148,7 @@ const namedOrders = [
   {
     code: "#104389",
     customer: customers[1]._id,
-    items: [line(byName["Apple Pie"], 1), line(byName.Tea, 1), line(byName["Veggie Burger"], 1)],
+    items: [line(byName["Bánh táo"], 1), line(byName["Trà"], 1), line(byName["Burger rau"], 1)],
     total: 18,
     status: "completed",
     createdBy: staff._id,
@@ -157,7 +157,7 @@ const namedOrders = [
   {
     code: "#788824",
     customer: customers[2]._id,
-    items: [line(byName.Coffee, 1)],
+    items: [line(byName["Cà phê"], 1)],
     total: 14,
     status: "completed",
     createdBy: admin._id,
@@ -171,7 +171,7 @@ let code = 120000;
 for (let day = 0; day < 7; day += 1) {
   for (let n = 0; n < weights[day]; n += 1) {
     const product = products[(day + n) % products.length];
-    const quantity = product.name === "Coffee" ? 2 : 1;
+    const quantity = product.name === "Cà phê" ? 2 : 1;
     filler.push({
       code: `#${code++}`,
       customer: customers[n % customers.length]._id,

@@ -112,7 +112,7 @@ onMounted(loadCustomers);
             <td>{{ item.address }}</td>
             <td class="text-nowrap">
               <button class="btn btn-sm btn-outline-primary me-1" @click="openEdit(item)">Sửa</button>
-              <button class="btn btn-sm btn-outline-danger" @click="removeCustomer(item)">Xóa</button>
+              <button v-if="auth.isAdmin" class="btn btn-sm btn-outline-danger" @click="removeCustomer(item)">Xóa</button>
             </td>
           </tr>
           <tr v-if="!items.length">

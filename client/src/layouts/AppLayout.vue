@@ -25,13 +25,6 @@ function logout() {
 <template>
   <div class="app-shell">
     <header class="top-header">
-      <div class="school-brand">
-        <span class="fpt-mark">FPT</span>
-        <span>
-          <strong>FPT Education</strong>
-          <small>FPT POLYTECHNIC</small>
-        </span>
-      </div>
       <nav class="top-nav">
         <router-link
           v-for="link in links"
